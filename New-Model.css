@@ -1,0 +1,195 @@
+body{
+background:black;
+color:white;
+font-family:Orbitron;
+margin:0;
+}
+
+/* TOP */
+.top-bar{
+display:flex;
+gap:20px;
+padding:20px;
+}
+
+.back-button{
+border:2px solid white;
+padding:6px 12px;
+color:white;
+text-decoration:none;
+}
+
+/* MODEL NAME */
+.model-name{
+padding-left:20px;
+margin-bottom:20px;
+}
+
+.model-name input{
+padding:6px;
+border:1px solid white;
+background:black;
+color:white;
+}
+
+/* LEFT */
+.left-sidebar{
+position:absolute;
+left:0;
+top:120px;
+width:250px;
+padding:20px;
+border-right:2px solid white;
+}
+
+.row{
+display:flex;
+justify-content:space-between;
+margin-bottom:15px;
+}
+
+/* CENTER */
+.workspace{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+}
+
+.keyboard{
+width:400px;
+}
+
+/* RIGHT */
+.right-sidebar{
+position:absolute;
+right:0;
+top:120px;
+width:250px;
+padding:20px;
+border-left:2px solid white;
+}
+
+.right-sidebar input{
+width:100%;
+margin-bottom:10px;
+background:black;
+color:white;
+border:1px solid white;
+}
+
+/* HIDE CHECKBOX */
+#save-toggle{
+display:none;
+}
+
+/* SAVE BUTTON */
+.save-btn{
+display:block;
+border:2px solid white;
+padding:10px;
+text-align:center;
+cursor:pointer;
+margin-top:15px;
+}
+
+/* POPUP */
+.save-popup{
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:black;
+border:2px solid white;
+padding:20px;
+text-align:center;
+z-index:1000;
+}
+
+/* SHOW POPUP */
+#save-toggle:checked ~ .save-popup{
+display:block;
+}
+
+/* CLOSE BUTTON */
+.close-btn{
+display:block;
+margin-top:10px;
+border:1px solid white;
+padding:5px;
+cursor:pointer;
+}
+
+/* INFO */
+#info{display:none;}
+
+.info-btn{
+position:absolute;
+bottom:20px;
+right:20px;
+border:2px solid white;
+padding:10px;
+cursor:pointer;
+}
+
+.info-popup{
+display:none;
+position:absolute;
+bottom:70px;
+right:20px;
+border:2px solid white;
+padding:15px;
+background:black;
+}
+
+#info:checked ~ .info-popup{
+display:block;
+}
+
+/* CLOSE */
+.close{
+display:block;
+margin-top:10px;
+border:1px solid white;
+padding:5px;
+text-align:center;
+cursor:pointer;
+}
+
+.row{
+display:flex;
+justify-content:space-between;
+margin-bottom:15px;
+}
+
+select{
+background:black;
+color:white;
+border:1px solid white;
+padding:5px;
+}
+
+#Mechanical:checked ~ .workspace img{
+content:url("Images/Mechanical-Keyboard.png");
+}
+
+#Optical:checked ~ .workspace img{
+content:url("Images/Optical-Keyboard.png");
+}
+
+#Membrane:checked ~ .workspace img{
+content:url("Images/Membrane-Keyboard.png");
+}
+
+#Scissor-Switch:checked ~ .workspace img{
+content:url("Images/Scissor-Switch-Keyboard.png");
+}
+
+#Gaming:checked ~ .workspace img{
+content:url("Images/Gaming-Keyboard.png");
+}
+
+#Ergonomic:checked ~ .workspace img{
+content:url("Images/Ergonomic-Keyboard.png");
+}

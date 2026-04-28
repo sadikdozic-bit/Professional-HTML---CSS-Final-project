@@ -1,0 +1,81 @@
+body{
+margin:0;
+background:#0a0a0a;
+color:white;
+font-family:Arial, sans-serif;
+overflow:hidden;
+}
+
+/* title */
+
+.title{
+position:absolute;
+top:20px;
+left:30px;
+font-size:40px;
+}
+
+/* credits scrolling */
+
+.credits{
+position:absolute;
+bottom:-100%;
+width:100%;
+text-align:center;
+font-size:32px;
+line-height:2;
+animation:scroll 25s linear infinite;
+}
+
+/* back button */
+
+.back{
+position:absolute;
+bottom:40px;
+left:90%;
+transform:translateX(-50%);
+text-decoration:none;
+color:white;
+border:2px solid #00eaff;
+padding:12px 24px;
+border-radius:8px;
+transition:0.3s;
+}
+
+.back:hover{
+background:#00eaff;
+color:black;
+box-shadow:
+0 0 10px #00eaff,
+0 0 20px #00eaff,
+0 0 40px #00eaff;
+}
+
+/* animation */
+
+@keyframes scroll{
+
+0%{
+bottom:-100%;
+}
+
+100%{
+bottom:110%;
+}
+
+}
+
+body.light{
+
+background:#f2f2f2;
+color:black;
+
+}
+
+body.light button {
+
+background:white;
+color:black;
+border:2px solid #0099ff;
+
+}

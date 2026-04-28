@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Factory</title>
+
+<link rel="stylesheet" href="Factory.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+
+<a href="Main.html" class="back-button">← Back</a>
+
+
+<h1 class="factory-name">
+
+factory-name
+
+</h1>
+
+
+<h2 class="factory-country">
+
+factory-country
+
+</h2>
+
+
+
+<input type="checkbox" id="create-model-toggle">
+
+
+
+<label for="create-model-toggle" class="create-model-button">
+
+Create New Model
+
+</label>
+
+<div class="saved-models">
+
+<h2>Saved Models</h2>
+
+<!-- EMPTY STATE -->
+<p class="empty">There are no saved/created right now</p>
+
+<!-- FAKE SAVED MODEL -->
+<div class="model-card">
+<img src="Images/Mechanical-Keyboard.png">
+<p>My Model</p>
+<p class="type">Mechanical</p>
+</div>
+
+</div>
+
+<div class="create-model-popup">
+
+
+<h2>Create Model</h2>
+
+
+<label>
+
+Model Name
+
+</label>
+
+
+<input type="text" placeholder="Enter model name">
+
+
+<h3>Select Keyboard Type</h3>
+
+
+<div class="keyboard-types">
+
+
+<div class="keyboard-types">
+
+<a href="New-Model.html">
+    <img src="Images/Mechanical-Keyboard.png">
+    <p>Mechanical</p>
+</a>
+
+<a href="New-Model.html">
+    <img src="Images/Optical-Keyboard.png">
+    <p>Optical</p>
+</a>
+
+<a href="New-Model.html">
+    <img src="Images/Membrane-Keyboard.png">
+    <p>Membrane</p>
+</a>
+
+<a href="New-Model.html">
+    <img src="Images/Scissor-Switch-keyboard.png">
+    <p>Scissor Switch</p>
+</a>
+
+<a href="New-Model.html">
+    <img src="Images/Gaming-Keyboard.png">
+    <p>Gaming</p>
+</a>
+
+<a href="New-Model.html">
+    <img src="Images/Ergonomic-Keyboard.png">
+    <p>Ergonomic</p>
+</a>
+
+
+</div>
+
+
+</div>
+
+
+<script>
+
+const name = localStorage.getItem("factoryName");
+
+const country = localStorage.getItem("factoryCountry");
+
+
+
+if(name && country){
+
+    document.querySelector(".factory-name").textContent = name;
+
+    document.querySelector(".factory-country").textContent = country;
+
+} else {
+
+    // fallback ako neko direktno otvori stranicu
+
+    document.querySelector(".factory-name").textContent = "No Factory";
+
+    document.querySelector(".factory-country").textContent = "Unknown";
+
+}
+
+</script>
+
+
+</body>
+
+</html>

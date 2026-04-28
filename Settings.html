@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Settings</title>
+
+<link rel="stylesheet" href="settings.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<a href="Main.html" class="back-button">← Back</a>
+
+<h1 class="title">Settings</h1>
+
+<div class="settings-container">
+
+<div class="setting">
+<label>Light / Dark Mode</label>
+<input type="checkbox" id="themeSwitch">
+</div>
+
+<div class="setting">
+<label>Music On / Off</label>
+<input type="checkbox" id="soundSwitch">
+</div>
+
+<div class="setting">
+<label>Volume</label>
+<input type="range" id="volumeSlider" min="1" max="30" value="25">
+<span id="volumeValue">25%</span>
+</div>
+
+</div>
+
+<audio id="bgMusic" loop>
+<source src="factory-music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const music = document.getElementById("bgMusic");
+const soundSwitch = document.getElementById("soundSwitch");
+const volumeSlider = document.getElementById("volumeSlider");
+const volumeValue = document.getElementById("volumeValue");
+
+/* volume limit 1–30 */
+
+volumeSlider.addEventListener("input", () => {
+
+let volume = volumeSlider.value;
+
+music.volume = volume / 100;
+
+volumeValue.textContent = volume + "%";
+
+localStorage.setItem("volume", volume);
+
+});
+
+/* load saved volume */
+
+let savedVolume = localStorage.getItem("volume");
+
+if(savedVolume){
+volumeSlider.value = savedVolume;
+music.volume = savedVolume / 100;
+volumeValue.textContent = savedVolume + "%";
+}else{
+music.volume = 0.25;
+}
+
+/* music switch */
+
+soundSwitch.addEventListener("change", () => {
+
+if(soundSwitch.checked){
+music.play();
+localStorage.setItem("music","on");
+}
+else{
+music.pause();
+localStorage.setItem("music","off");
+}
+
+});
+
+/* load music setting */
+
+if(localStorage.getItem("music") === "on"){
+soundSwitch.checked = true;
+music.play();
+}
+
+/* theme switch */
+
+const themeSwitch = document.getElementById("themeSwitch");
+
+themeSwitch.addEventListener("change", () => {
+
+if(themeSwitch.checked){
+document.body.classList.add("light");
+localStorage.setItem("theme","light");
+}
+else{
+document.body.classList.remove("light");
+localStorage.setItem("theme","dark");
+}
+
+});
+
+if(localStorage.getItem("theme") === "light"){
+document.body.classList.add("light");
+themeSwitch.checked = true;
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Keyboard Factory</title>
+<link rel="stylesheet" href="Main.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<h1 class="title">Keyboard Factory</h1>
+
+<button class="start-btn" onclick="openPopup()">
+Start Keyboard Factory
+</button>
+
+
+<div class="bottom-buttons">
+    <a href="Keyboard-facts.html"><button>Keyboard Facts</button></a>
+    <a href="Settings.html"><button>Settings</button></a>
+    <a href="Credits.html"><button>Credits</button></a>
+</div>
+
+<!-- POPUP -->
+
+<div class="popup" id="factoryPopup">
+<h2>Create Your Factory</h2>
+<input type="text" id="factoryName" placeholder="Factory Name">
+<input type="text" id="factoryCountry" placeholder="Country">
+<button class="create-btn" onclick="createFactory()">Create Factory</button>
+</div>
+
+<script>
+function openPopup(){
+    document.getElementById("factoryPopup").style.display="flex";
+}
+
+function createFactory(){
+    let name = document.getElementById("factoryName").value.trim();
+    let country = document.getElementById("factoryCountry").value.trim();
+    if(name=="" || country==""){
+        alert("You must enter a Factory Name and Country.");
+        return;
+    }
+    localStorage.setItem("factoryName", name);
+    localStorage.setItem("factoryCountry", country);
+    window.location.href="Factory.html";
+}
+</script>
+
+</body>
+
+<script>
+
+if(localStorage.getItem("theme") === "light"){
+document.body.classList.add("light");
+}
+
+</script>
+
+</html>

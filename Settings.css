@@ -1,0 +1,80 @@
+body{
+margin:0;
+padding:0;
+background:#0a0a0a;
+color:white;
+font-family:Arial;
+text-align:center;
+}
+
+/* LIGHT MODE */
+
+body.light{
+background:#f2f2f2;
+color:black;
+}
+
+.title{
+font-size:60px;
+margin-top:80px;
+font-family:'Orbitron', sans-serif;
+}
+
+.settings-container{
+margin-top:120px;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:50px;
+}
+
+.setting{
+font-size:28px;
+display:flex;
+gap:20px;
+align-items:center;
+}
+
+input[type="checkbox"]{
+width:25px;
+height:25px;
+cursor:pointer;
+}
+
+/* BACK BUTTON (top-left corner) */
+
+.back-button{
+position:absolute;
+top:20px;
+left:20px;
+font-family:Orbitron;
+font-size:18px;
+padding:8px 16px;
+border:2px solid white;
+background:black;
+color:white;
+text-decoration:none;
+transition:0.3s;
+}
+
+.back-button:hover{
+box-shadow:0 0 15px white;
+}
+
+.back-btn:hover{
+box-shadow:0 0 10px #00ffff;
+}
+
+body.light{
+
+background:#f2f2f2;
+color:black;
+
+}
+
+body.light{
+
+background:#f2f2f2;
+color:black;
+
+}
